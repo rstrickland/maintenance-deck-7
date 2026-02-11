@@ -1,0 +1,297 @@
+[gd_scene load_steps=43 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/player/player_camera.gd" id="2_camera"]
+[ext_resource type="Script" path="res://scripts/player/interaction_detector.gd" id="3_interaction"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_col"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_torso"]
+size = Vector3(0.5, 0.6, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.2, 0.35, 0.7, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_head"]
+size = Vector3(0.35, 0.35, 0.35)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_head"]
+albedo_color = Color(0.35, 0.5, 0.85, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_arm"]
+size = Vector3(0.15, 0.5, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_leg"]
+size = Vector3(0.18, 0.5, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_legs"]
+albedo_color = Color(0.15, 0.25, 0.55, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eye"]
+size = Vector3(0.06, 0.06, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye_white"]
+albedo_color = Color(1.0, 1.0, 1.0, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pupil"]
+size = Vector3(0.03, 0.03, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pupil"]
+albedo_color = Color(0.1, 0.1, 0.1, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mouth"]
+size = Vector3(0.1, 0.02, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mouth"]
+albedo_color = Color(0.3, 0.15, 0.1, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_belt"]
+size = Vector3(0.52, 0.06, 0.32)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_belt"]
+albedo_color = Color(0.3, 0.2, 0.1, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_buckle"]
+size = Vector3(0.06, 0.05, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_buckle"]
+albedo_color = Color(0.8, 0.7, 0.2, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pocket"]
+size = Vector3(0.1, 0.08, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pocket"]
+albedo_color = Color(0.25, 0.4, 0.75, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nametag"]
+size = Vector3(0.1, 0.05, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nametag"]
+albedo_color = Color(0.9, 0.9, 0.9, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hand"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skin"]
+albedo_color = Color(0.85, 0.7, 0.55, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_boot"]
+size = Vector3(0.2, 0.08, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_boot"]
+albedo_color = Color(0.12, 0.1, 0.1, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_visor"]
+size = Vector3(0.25, 0.06, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_visor"]
+albedo_color = Color(0.15, 0.2, 0.25, 1.0)
+emission_enabled = true
+emission = Color(0.2, 0.6, 0.8, 1.0)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_eye_glow"]
+size = Vector3(0.04, 0.04, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye_glow"]
+albedo_color = Color(0.1, 0.8, 0.9, 1.0)
+emission_enabled = true
+emission = Color(0.1, 0.8, 0.9, 1.0)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_mouth_line"]
+size = Vector3(0.12, 0.02, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mouth_line"]
+albedo_color = Color(0.08, 0.06, 0.06, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_belt_stripe"]
+size = Vector3(0.54, 0.04, 0.34)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_belt_stripe"]
+albedo_color = Color(0.3, 0.2, 0.1, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_buckle_detail"]
+size = Vector3(0.07, 0.06, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_buckle_detail"]
+albedo_color = Color(0.6, 0.6, 0.65, 1.0)
+metallic = 0.7
+metallic_specular = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_patch"]
+size = Vector3(0.08, 0.08, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_patch"]
+albedo_color = Color(0.9, 0.5, 0.1, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_boot_cap"]
+size = Vector3(0.2, 0.06, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_boot_cap"]
+albedo_color = Color(0.2, 0.15, 0.1, 1.0)
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_col")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("BoxMesh_torso")
+surface_material_override/0 = SubResource("StandardMaterial3D_body")
+
+[node name="Head" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_head")
+surface_material_override/0 = SubResource("StandardMaterial3D_head")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="MeshInstance3D/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.04, 0.18)
+mesh = SubResource("BoxMesh_eye")
+surface_material_override/0 = SubResource("StandardMaterial3D_eye_white")
+
+[node name="PupilLeft" type="MeshInstance3D" parent="MeshInstance3D/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.04, 0.19)
+mesh = SubResource("BoxMesh_pupil")
+surface_material_override/0 = SubResource("StandardMaterial3D_pupil")
+
+[node name="EyeRight" type="MeshInstance3D" parent="MeshInstance3D/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.04, 0.18)
+mesh = SubResource("BoxMesh_eye")
+surface_material_override/0 = SubResource("StandardMaterial3D_eye_white")
+
+[node name="PupilRight" type="MeshInstance3D" parent="MeshInstance3D/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.04, 0.19)
+mesh = SubResource("BoxMesh_pupil")
+surface_material_override/0 = SubResource("StandardMaterial3D_pupil")
+
+[node name="Mouth" type="MeshInstance3D" parent="MeshInstance3D/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0.18)
+mesh = SubResource("BoxMesh_mouth")
+surface_material_override/0 = SubResource("StandardMaterial3D_mouth")
+
+[node name="ArmLeft" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.05, 0)
+mesh = SubResource("BoxMesh_arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_body")
+
+[node name="ArmRight" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.05, 0)
+mesh = SubResource("BoxMesh_arm")
+surface_material_override/0 = SubResource("StandardMaterial3D_body")
+
+[node name="LegLeft" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, -0.55, 0)
+mesh = SubResource("BoxMesh_leg")
+surface_material_override/0 = SubResource("StandardMaterial3D_legs")
+
+[node name="LegRight" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, -0.55, 0)
+mesh = SubResource("BoxMesh_leg")
+surface_material_override/0 = SubResource("StandardMaterial3D_legs")
+
+[node name="Belt" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+mesh = SubResource("BoxMesh_belt")
+surface_material_override/0 = SubResource("StandardMaterial3D_belt")
+
+[node name="BeltBuckle" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0.17)
+mesh = SubResource("BoxMesh_buckle")
+surface_material_override/0 = SubResource("StandardMaterial3D_buckle")
+
+[node name="Pocket" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.1, 0.16)
+mesh = SubResource("BoxMesh_pocket")
+surface_material_override/0 = SubResource("StandardMaterial3D_pocket")
+
+[node name="NameTag" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.2, 0.16)
+mesh = SubResource("BoxMesh_nametag")
+surface_material_override/0 = SubResource("StandardMaterial3D_nametag")
+
+[node name="HandLeft" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, -0.25, 0)
+mesh = SubResource("BoxMesh_hand")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="HandRight" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.25, 0)
+mesh = SubResource("BoxMesh_hand")
+surface_material_override/0 = SubResource("StandardMaterial3D_skin")
+
+[node name="BootLeft" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, -0.83, 0.02)
+mesh = SubResource("BoxMesh_boot")
+surface_material_override/0 = SubResource("StandardMaterial3D_boot")
+
+[node name="BootRight" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, -0.83, 0.02)
+mesh = SubResource("BoxMesh_boot")
+surface_material_override/0 = SubResource("StandardMaterial3D_boot")
+
+[node name="Visor" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0.17)
+mesh = SubResource("BoxMesh_visor")
+surface_material_override/0 = SubResource("StandardMaterial3D_visor")
+
+[node name="EyeGlowLeft" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.92, 0.16)
+mesh = SubResource("BoxMesh_eye_glow")
+surface_material_override/0 = SubResource("StandardMaterial3D_eye_glow")
+
+[node name="EyeGlowRight" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.92, 0.16)
+mesh = SubResource("BoxMesh_eye_glow")
+surface_material_override/0 = SubResource("StandardMaterial3D_eye_glow")
+
+[node name="MouthLine" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0.16)
+mesh = SubResource("BoxMesh_mouth_line")
+surface_material_override/0 = SubResource("StandardMaterial3D_mouth_line")
+
+[node name="BeltStripe" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("BoxMesh_belt_stripe")
+surface_material_override/0 = SubResource("StandardMaterial3D_belt_stripe")
+
+[node name="BuckleDetail" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0.18)
+mesh = SubResource("BoxMesh_buckle_detail")
+surface_material_override/0 = SubResource("StandardMaterial3D_buckle_detail")
+
+[node name="PatchLeft" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.2, 0.06)
+mesh = SubResource("BoxMesh_patch")
+surface_material_override/0 = SubResource("StandardMaterial3D_patch")
+
+[node name="BootCapLeft" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, -0.85, 0.02)
+mesh = SubResource("BoxMesh_boot_cap")
+surface_material_override/0 = SubResource("StandardMaterial3D_boot_cap")
+
+[node name="BootCapRight" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, -0.85, 0.02)
+mesh = SubResource("BoxMesh_boot_cap")
+surface_material_override/0 = SubResource("StandardMaterial3D_boot_cap")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0)
+collision_mask = 1
+spring_length = 6.0
+
+[node name="Camera3D" type="Camera3D" parent="Head/SpringArm3D"]
+script = ExtResource("2_camera")
+
+[node name="InteractionDetector" type="Node3D" parent="."]
+script = ExtResource("3_interaction")

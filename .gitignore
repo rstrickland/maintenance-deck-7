@@ -1,0 +1,14 @@
+# Godot 4+ generated files
+.godot/
+
+# Godot-specific ignores
+*.translation
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE/editor settings
+.vscode/
+*.swp
+*.swo

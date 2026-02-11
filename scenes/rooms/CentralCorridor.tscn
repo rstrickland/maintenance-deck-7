@@ -1,0 +1,738 @@
+[gd_scene load_steps=72 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scripts/interactables/door_transition.gd" id="2_door"]
+[ext_resource type="Script" path="res://scripts/interactables/pickup_item.gd" id="3_pickup"]
+[ext_resource type="Script" path="res://scripts/interactables/npc.gd" id="4_npc"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/InventoryUI.tscn" id="6_inv"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueUI.tscn" id="7_dial"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="8_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameCompleteUI.tscn" id="9_complete"]
+[ext_resource type="Environment" path="res://scenes/default_env.tres" id="10_env"]
+
+[sub_resource type="StandardMaterial3D" id="mat_floor"]
+albedo_color = Color(0.3, 0.35, 0.45, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_walls"]
+albedo_color = Color(0.2, 0.22, 0.3, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_ceiling"]
+albedo_color = Color(0.15, 0.18, 0.25, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_door_frame"]
+albedo_color = Color(0.4, 0.4, 0.5, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_door_post"]
+albedo_color = Color(0.35, 0.35, 0.45, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_workbench"]
+albedo_color = Color(0.45, 0.35, 0.2, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_workbench_dark"]
+albedo_color = Color(0.35, 0.25, 0.15, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_workbench_vise"]
+albedo_color = Color(0.3, 0.3, 0.3, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_wrench"]
+albedo_color = Color(0.7, 0.7, 0.7, 1.0)
+emission_enabled = true
+emission = Color(0.5, 0.5, 0.6, 1.0)
+emission_energy_multiplier = 0.2
+
+[sub_resource type="StandardMaterial3D" id="mat_npc_janitor"]
+albedo_color = Color(0.25, 0.55, 0.25, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_janitor_head"]
+albedo_color = Color(0.3, 0.65, 0.3, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_janitor_dark"]
+albedo_color = Color(0.2, 0.4, 0.2, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_broom_stick"]
+albedo_color = Color(0.5, 0.35, 0.15, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_broom_head"]
+albedo_color = Color(0.7, 0.6, 0.3, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_floor"]
+size = Vector3(16, 0.2, 16)
+
+[sub_resource type="BoxMesh" id="mesh_wall_x"]
+size = Vector3(16, 4, 0.3)
+
+[sub_resource type="BoxMesh" id="mesh_wall_z"]
+size = Vector3(0.3, 4, 16)
+
+[sub_resource type="BoxMesh" id="mesh_ceiling"]
+size = Vector3(16, 0.2, 16)
+
+[sub_resource type="BoxMesh" id="mesh_door_post"]
+size = Vector3(0.15, 2.5, 0.4)
+
+[sub_resource type="BoxMesh" id="mesh_door_lintel"]
+size = Vector3(1.45, 0.2, 0.4)
+
+[sub_resource type="BoxMesh" id="mesh_workbench_top"]
+size = Vector3(2.0, 0.12, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_workbench_leg"]
+size = Vector3(0.12, 0.68, 0.12)
+
+[sub_resource type="BoxMesh" id="mesh_workbench_shelf"]
+size = Vector3(1.8, 0.06, 0.8)
+
+[sub_resource type="BoxMesh" id="mesh_workbench_vise"]
+size = Vector3(0.15, 0.15, 0.2)
+
+[sub_resource type="BoxMesh" id="mesh_wrench_handle"]
+size = Vector3(0.08, 0.08, 0.45)
+
+[sub_resource type="BoxMesh" id="mesh_wrench_jaw"]
+size = Vector3(0.08, 0.15, 0.08)
+
+[sub_resource type="BoxMesh" id="mesh_janitor_body"]
+size = Vector3(0.5, 0.7, 0.35)
+
+[sub_resource type="BoxMesh" id="mesh_janitor_head"]
+size = Vector3(0.35, 0.35, 0.35)
+
+[sub_resource type="BoxMesh" id="mesh_janitor_arm"]
+size = Vector3(0.12, 0.55, 0.12)
+
+[sub_resource type="BoxMesh" id="mesh_janitor_leg"]
+size = Vector3(0.15, 0.4, 0.15)
+
+[sub_resource type="BoxMesh" id="mesh_broom_stick"]
+size = Vector3(0.05, 0.8, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh_broom_head"]
+size = Vector3(0.2, 0.05, 0.12)
+
+[sub_resource type="BoxShape3D" id="shape_door"]
+size = Vector3(1.5, 2.5, 0.4)
+
+[sub_resource type="BoxShape3D" id="shape_wrench"]
+size = Vector3(0.3, 0.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="shape_npc"]
+size = Vector3(0.6, 1.2, 0.6)
+
+[sub_resource type="BoxMesh" id="mesh_janitor_eye"]
+size = Vector3(0.06, 0.06, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="mat_janitor_eye_green"]
+albedo_color = Color(1.0, 1.0, 1.0, 1.0)
+emission_enabled = true
+emission = Color(1.0, 1.0, 1.0, 1.0)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="BoxMesh" id="mesh_janitor_mouth"]
+size = Vector3(0.12, 0.03, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="mat_janitor_mouth"]
+albedo_color = Color(0.15, 0.15, 0.15, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_janitor_visor"]
+size = Vector3(0.3, 0.08, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="mat_janitor_visor"]
+albedo_color = Color(0.7, 0.7, 0.75, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_janitor_apron"]
+size = Vector3(0.4, 0.5, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="mat_janitor_apron"]
+albedo_color = Color(0.9, 0.9, 0.85, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_janitor_apron_pocket"]
+size = Vector3(0.12, 0.1, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="mat_janitor_apron_pocket"]
+albedo_color = Color(0.7, 0.7, 0.65, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_janitor_badge"]
+size = Vector3(0.08, 0.06, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="mat_janitor_badge"]
+albedo_color = Color(0.9, 0.8, 0.2, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_toolbox"]
+size = Vector3(0.25, 0.12, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="mat_toolbox"]
+albedo_color = Color(0.7, 0.15, 0.1, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_toolbox_lid"]
+size = Vector3(0.25, 0.02, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="mat_toolbox_lid"]
+albedo_color = Color(0.6, 0.12, 0.08, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_screwdriver"]
+size = Vector3(0.03, 0.2, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="mat_screwdriver"]
+albedo_color = Color(1.0, 0.9, 0.2, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_wrench2"]
+size = Vector3(0.04, 0.15, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="mat_wrench2"]
+albedo_color = Color(0.6, 0.6, 0.65, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_blueprint"]
+size = Vector3(0.3, 0.005, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="mat_blueprint"]
+albedo_color = Color(0.7, 0.8, 1.0, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_door_handle"]
+size = Vector3(0.04, 0.2, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_door_handle_base"]
+size = Vector3(0.08, 0.08, 0.04)
+
+[sub_resource type="BoxMesh" id="mesh_door_keyhole"]
+size = Vector3(0.02, 0.04, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="mat_door_handle_metallic"]
+albedo_color = Color(0.8, 0.8, 0.85, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_door_keyhole"]
+albedo_color = Color(0.05, 0.05, 0.05, 1.0)
+
+[node name="CentralCorridor" type="Node3D"]
+
+[node name="WorldEnv" type="WorldEnvironment" parent="."]
+environment = ExtResource("10_env")
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+size = Vector3(16, 0.2, 16)
+material = SubResource("mat_floor")
+
+[node name="WallNorth" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -8)
+size = Vector3(16, 4, 0.3)
+material = SubResource("mat_walls")
+
+[node name="WallSouth" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+size = Vector3(16, 4, 0.3)
+material = SubResource("mat_walls")
+
+[node name="WallEast" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 0)
+size = Vector3(0.3, 4, 16)
+material = SubResource("mat_walls")
+
+[node name="WallWest" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, 0)
+size = Vector3(0.3, 4, 16)
+material = SubResource("mat_walls")
+
+[node name="Ceiling" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+size = Vector3(16, 0.2, 16)
+material = SubResource("mat_ceiling")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="MainLight" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+light_color = Color(0.85, 0.9, 1.0, 1)
+light_energy = 1.2
+omni_range = 14.0
+
+[node name="FillLight1" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.0, -4)
+light_color = Color(0.7, 0.75, 0.9, 1)
+light_energy = 0.6
+omni_range = 8.0
+
+[node name="FillLight2" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.0, 4)
+light_color = Color(0.7, 0.75, 0.9, 1)
+light_energy = 0.6
+omni_range = 8.0
+
+[node name="SpawnPoint" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="DoorFrames" type="Node3D" parent="."]
+
+[node name="DoorFrameBroken" type="Node3D" parent="DoorFrames"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.25, -7.7)
+
+[node name="Left" type="MeshInstance3D" parent="DoorFrames/DoorFrameBroken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0, 0)
+mesh = SubResource("mesh_door_post")
+surface_material_override/0 = SubResource("mat_door_post")
+
+[node name="Right" type="MeshInstance3D" parent="DoorFrames/DoorFrameBroken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0, 0)
+mesh = SubResource("mesh_door_post")
+surface_material_override/0 = SubResource("mat_door_post")
+
+[node name="Lintel" type="MeshInstance3D" parent="DoorFrames/DoorFrameBroken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("mesh_door_lintel")
+surface_material_override/0 = SubResource("mat_door_frame")
+
+[node name="Handle" type="MeshInstance3D" parent="DoorFrames/DoorFrameBroken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.2, -0.22)
+mesh = SubResource("mesh_door_handle")
+surface_material_override/0 = SubResource("mat_door_handle_metallic")
+
+[node name="HandleBase" type="MeshInstance3D" parent="DoorFrames/DoorFrameBroken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.2, -0.2)
+mesh = SubResource("mesh_door_handle_base")
+surface_material_override/0 = SubResource("mat_door_handle_metallic")
+
+[node name="Keyhole" type="MeshInstance3D" parent="DoorFrames/DoorFrameBroken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.35, -0.22)
+mesh = SubResource("mesh_door_keyhole")
+surface_material_override/0 = SubResource("mat_door_keyhole")
+
+[node name="DoorFrameRobot" type="Node3D" parent="DoorFrames"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5, 1.25, -7.7)
+
+[node name="Left" type="MeshInstance3D" parent="DoorFrames/DoorFrameRobot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0, 0)
+mesh = SubResource("mesh_door_post")
+surface_material_override/0 = SubResource("mat_door_post")
+
+[node name="Right" type="MeshInstance3D" parent="DoorFrames/DoorFrameRobot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0, 0)
+mesh = SubResource("mesh_door_post")
+surface_material_override/0 = SubResource("mat_door_post")
+
+[node name="Lintel" type="MeshInstance3D" parent="DoorFrames/DoorFrameRobot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("mesh_door_lintel")
+surface_material_override/0 = SubResource("mat_door_frame")
+
+[node name="Handle" type="MeshInstance3D" parent="DoorFrames/DoorFrameRobot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.2, -0.22)
+mesh = SubResource("mesh_door_handle")
+surface_material_override/0 = SubResource("mat_door_handle_metallic")
+
+[node name="HandleBase" type="MeshInstance3D" parent="DoorFrames/DoorFrameRobot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.2, -0.2)
+mesh = SubResource("mesh_door_handle_base")
+surface_material_override/0 = SubResource("mat_door_handle_metallic")
+
+[node name="Keyhole" type="MeshInstance3D" parent="DoorFrames/DoorFrameRobot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.35, -0.22)
+mesh = SubResource("mesh_door_keyhole")
+surface_material_override/0 = SubResource("mat_door_keyhole")
+
+[node name="DoorFrameCafeteria" type="Node3D" parent="DoorFrames"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.7, 1.25, -3)
+
+[node name="Left" type="MeshInstance3D" parent="DoorFrames/DoorFrameCafeteria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0, 0)
+mesh = SubResource("mesh_door_post")
+surface_material_override/0 = SubResource("mat_door_post")
+
+[node name="Right" type="MeshInstance3D" parent="DoorFrames/DoorFrameCafeteria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0, 0)
+mesh = SubResource("mesh_door_post")
+surface_material_override/0 = SubResource("mat_door_post")
+
+[node name="Lintel" type="MeshInstance3D" parent="DoorFrames/DoorFrameCafeteria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("mesh_door_lintel")
+surface_material_override/0 = SubResource("mat_door_frame")
+
+[node name="Handle" type="MeshInstance3D" parent="DoorFrames/DoorFrameCafeteria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.2, -0.22)
+mesh = SubResource("mesh_door_handle")
+surface_material_override/0 = SubResource("mat_door_handle_metallic")
+
+[node name="HandleBase" type="MeshInstance3D" parent="DoorFrames/DoorFrameCafeteria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.2, -0.2)
+mesh = SubResource("mesh_door_handle_base")
+surface_material_override/0 = SubResource("mat_door_handle_metallic")
+
+[node name="Keyhole" type="MeshInstance3D" parent="DoorFrames/DoorFrameCafeteria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.35, -0.22)
+mesh = SubResource("mesh_door_keyhole")
+surface_material_override/0 = SubResource("mat_door_keyhole")
+
+[node name="DoorFrameStorage" type="Node3D" parent="DoorFrames"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.7, 1.25, 3)
+
+[node name="Left" type="MeshInstance3D" parent="DoorFrames/DoorFrameStorage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0, 0)
+mesh = SubResource("mesh_door_post")
+surface_material_override/0 = SubResource("mat_door_post")
+
+[node name="Right" type="MeshInstance3D" parent="DoorFrames/DoorFrameStorage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0, 0)
+mesh = SubResource("mesh_door_post")
+surface_material_override/0 = SubResource("mat_door_post")
+
+[node name="Lintel" type="MeshInstance3D" parent="DoorFrames/DoorFrameStorage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("mesh_door_lintel")
+surface_material_override/0 = SubResource("mat_door_frame")
+
+[node name="Handle" type="MeshInstance3D" parent="DoorFrames/DoorFrameStorage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.2, -0.22)
+mesh = SubResource("mesh_door_handle")
+surface_material_override/0 = SubResource("mat_door_handle_metallic")
+
+[node name="HandleBase" type="MeshInstance3D" parent="DoorFrames/DoorFrameStorage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.2, -0.2)
+mesh = SubResource("mesh_door_handle_base")
+surface_material_override/0 = SubResource("mat_door_handle_metallic")
+
+[node name="Keyhole" type="MeshInstance3D" parent="DoorFrames/DoorFrameStorage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.35, -0.22)
+mesh = SubResource("mesh_door_keyhole")
+surface_material_override/0 = SubResource("mat_door_keyhole")
+
+[node name="DoorFrameLifeSupport" type="Node3D" parent="DoorFrames"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.25, 7.7)
+
+[node name="Left" type="MeshInstance3D" parent="DoorFrames/DoorFrameLifeSupport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0, 0)
+mesh = SubResource("mesh_door_post")
+surface_material_override/0 = SubResource("mat_door_post")
+
+[node name="Right" type="MeshInstance3D" parent="DoorFrames/DoorFrameLifeSupport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0, 0)
+mesh = SubResource("mesh_door_post")
+surface_material_override/0 = SubResource("mat_door_post")
+
+[node name="Lintel" type="MeshInstance3D" parent="DoorFrames/DoorFrameLifeSupport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("mesh_door_lintel")
+surface_material_override/0 = SubResource("mat_door_frame")
+
+[node name="Handle" type="MeshInstance3D" parent="DoorFrames/DoorFrameLifeSupport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.2, -0.22)
+mesh = SubResource("mesh_door_handle")
+surface_material_override/0 = SubResource("mat_door_handle_metallic")
+
+[node name="HandleBase" type="MeshInstance3D" parent="DoorFrames/DoorFrameLifeSupport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.2, -0.2)
+mesh = SubResource("mesh_door_handle_base")
+surface_material_override/0 = SubResource("mat_door_handle_metallic")
+
+[node name="Keyhole" type="MeshInstance3D" parent="DoorFrames/DoorFrameLifeSupport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.35, -0.22)
+mesh = SubResource("mesh_door_keyhole")
+surface_material_override/0 = SubResource("mat_door_keyhole")
+
+[node name="DoorFrameEngine" type="Node3D" parent="DoorFrames"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7.7, 1.25, -3)
+
+[node name="Left" type="MeshInstance3D" parent="DoorFrames/DoorFrameEngine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0, 0)
+mesh = SubResource("mesh_door_post")
+surface_material_override/0 = SubResource("mat_door_post")
+
+[node name="Right" type="MeshInstance3D" parent="DoorFrames/DoorFrameEngine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0, 0)
+mesh = SubResource("mesh_door_post")
+surface_material_override/0 = SubResource("mat_door_post")
+
+[node name="Lintel" type="MeshInstance3D" parent="DoorFrames/DoorFrameEngine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("mesh_door_lintel")
+surface_material_override/0 = SubResource("mat_door_frame")
+
+[node name="Handle" type="MeshInstance3D" parent="DoorFrames/DoorFrameEngine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.2, -0.22)
+mesh = SubResource("mesh_door_handle")
+surface_material_override/0 = SubResource("mat_door_handle_metallic")
+
+[node name="HandleBase" type="MeshInstance3D" parent="DoorFrames/DoorFrameEngine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.2, -0.2)
+mesh = SubResource("mesh_door_handle_base")
+surface_material_override/0 = SubResource("mat_door_handle_metallic")
+
+[node name="Keyhole" type="MeshInstance3D" parent="DoorFrames/DoorFrameEngine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.35, -0.22)
+mesh = SubResource("mesh_door_keyhole")
+surface_material_override/0 = SubResource("mat_door_keyhole")
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="DoorBrokenSection" type="StaticBody3D" parent="Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -7.7)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_door")
+room_id = "broken_door_section"
+target_scene = "res://scenes/rooms/BrokenDoorSection.tscn"
+spawn_point = "from_corridor"
+prompt_text = "Go to Broken Door Section"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/DoorBrokenSection"]
+shape = SubResource("shape_door")
+
+[node name="DoorRobotBay" type="StaticBody3D" parent="Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.25, -7.7)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_door")
+room_id = "robot_maintenance_bay"
+target_scene = "res://scenes/rooms/RobotMaintenanceBay.tscn"
+spawn_point = "from_corridor"
+prompt_text = "Enter Robot Maintenance Bay"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/DoorRobotBay"]
+shape = SubResource("shape_door")
+
+[node name="DoorCafeteria" type="StaticBody3D" parent="Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 1.25, -3)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_door")
+room_id = "cafeteria"
+target_scene = "res://scenes/rooms/Cafeteria.tscn"
+spawn_point = "from_corridor"
+prompt_text = "Enter Cafeteria"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/DoorCafeteria"]
+shape = SubResource("shape_door")
+
+[node name="DoorStorage" type="StaticBody3D" parent="Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 1.25, 3)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_door")
+room_id = "storage_closet"
+target_scene = "res://scenes/rooms/StorageCloset.tscn"
+spawn_point = "from_corridor"
+prompt_text = "Enter Storage Closet"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/DoorStorage"]
+shape = SubResource("shape_door")
+
+[node name="DoorLifeSupport" type="StaticBody3D" parent="Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.25, 7.7)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_door")
+room_id = "life_support_room"
+target_scene = "res://scenes/rooms/LifeSupportRoom.tscn"
+spawn_point = "from_corridor"
+prompt_text = "Enter Life Support Room"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/DoorLifeSupport"]
+shape = SubResource("shape_door")
+
+[node name="DoorEngine" type="StaticBody3D" parent="Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7, 1.25, -3)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_door")
+room_id = "engine_control_room"
+target_scene = "res://scenes/rooms/EngineControlRoom.tscn"
+spawn_point = "from_corridor"
+prompt_text = "Enter Engine Control Room"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/DoorEngine"]
+shape = SubResource("shape_door")
+
+[node name="Workbench" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.4, -2)
+
+[node name="Top" type="MeshInstance3D" parent="Workbench"]
+mesh = SubResource("mesh_workbench_top")
+surface_material_override/0 = SubResource("mat_workbench")
+
+[node name="Leg1" type="MeshInstance3D" parent="Workbench"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, -0.4, -0.35)
+mesh = SubResource("mesh_workbench_leg")
+surface_material_override/0 = SubResource("mat_workbench")
+
+[node name="Leg2" type="MeshInstance3D" parent="Workbench"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, -0.4, -0.35)
+mesh = SubResource("mesh_workbench_leg")
+surface_material_override/0 = SubResource("mat_workbench")
+
+[node name="Leg3" type="MeshInstance3D" parent="Workbench"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, -0.4, 0.35)
+mesh = SubResource("mesh_workbench_leg")
+surface_material_override/0 = SubResource("mat_workbench")
+
+[node name="Leg4" type="MeshInstance3D" parent="Workbench"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, -0.4, 0.35)
+mesh = SubResource("mesh_workbench_leg")
+surface_material_override/0 = SubResource("mat_workbench")
+
+[node name="Shelf" type="MeshInstance3D" parent="Workbench"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.55, 0)
+mesh = SubResource("mesh_workbench_shelf")
+surface_material_override/0 = SubResource("mat_workbench_dark")
+
+[node name="Vise" type="MeshInstance3D" parent="Workbench"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.14, -0.35)
+mesh = SubResource("mesh_workbench_vise")
+surface_material_override/0 = SubResource("mat_workbench_vise")
+
+[node name="ToolBox" type="MeshInstance3D" parent="Workbench"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.07, -0.2)
+mesh = SubResource("mesh_toolbox")
+surface_material_override/0 = SubResource("mat_toolbox")
+
+[node name="ToolBoxLid" type="MeshInstance3D" parent="Workbench"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.14, -0.2)
+mesh = SubResource("mesh_toolbox_lid")
+surface_material_override/0 = SubResource("mat_toolbox_lid")
+
+[node name="Screwdriver" type="MeshInstance3D" parent="Workbench"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.08, 0)
+mesh = SubResource("mesh_screwdriver")
+surface_material_override/0 = SubResource("mat_screwdriver")
+
+[node name="Wrench2" type="MeshInstance3D" parent="Workbench"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.08, 0.1)
+mesh = SubResource("mesh_wrench2")
+surface_material_override/0 = SubResource("mat_wrench2")
+
+[node name="Blueprint" type="MeshInstance3D" parent="Workbench"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.2)
+mesh = SubResource("mesh_blueprint")
+surface_material_override/0 = SubResource("mat_blueprint")
+
+[node name="WrenchPickup" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.85, -2)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_pickup")
+item_id = "wrench"
+prompt_text = "Pick up Multi-Wrench"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WrenchPickup"]
+shape = SubResource("shape_wrench")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WrenchPickup"]
+mesh = SubResource("mesh_wrench_handle")
+surface_material_override/0 = SubResource("mat_wrench")
+
+[node name="JawLeft" type="MeshInstance3D" parent="WrenchPickup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.22)
+mesh = SubResource("mesh_wrench_jaw")
+surface_material_override/0 = SubResource("mat_wrench")
+
+[node name="JawRight" type="MeshInstance3D" parent="WrenchPickup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0, -0.22)
+mesh = SubResource("mesh_wrench_jaw")
+surface_material_override/0 = SubResource("mat_wrench")
+
+[node name="JanitorBot" type="StaticBody3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 0, -3)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_npc")
+npc_id = "janitor_bot"
+prompt_text = "Talk to Janitor Bot"
+npc_color = Color(0.3, 0.6, 0.3, 1)
+puzzle_id = "convince_janitor_bot"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="JanitorBot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("shape_npc")
+
+[node name="Body" type="MeshInstance3D" parent="JanitorBot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("mesh_janitor_body")
+surface_material_override/0 = SubResource("mat_npc_janitor")
+
+[node name="Head" type="MeshInstance3D" parent="JanitorBot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+mesh = SubResource("mesh_janitor_head")
+surface_material_override/0 = SubResource("mat_janitor_head")
+
+[node name="ArmLeft" type="MeshInstance3D" parent="JanitorBot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.55, 0)
+mesh = SubResource("mesh_janitor_arm")
+surface_material_override/0 = SubResource("mat_npc_janitor")
+
+[node name="ArmRight" type="MeshInstance3D" parent="JanitorBot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.55, 0)
+mesh = SubResource("mesh_janitor_arm")
+surface_material_override/0 = SubResource("mat_npc_janitor")
+
+[node name="LegLeft" type="MeshInstance3D" parent="JanitorBot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.0, 0)
+mesh = SubResource("mesh_janitor_leg")
+surface_material_override/0 = SubResource("mat_janitor_dark")
+
+[node name="LegRight" type="MeshInstance3D" parent="JanitorBot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.0, 0)
+mesh = SubResource("mesh_janitor_leg")
+surface_material_override/0 = SubResource("mat_janitor_dark")
+
+[node name="Broom" type="MeshInstance3D" parent="JanitorBot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.4, 0)
+mesh = SubResource("mesh_broom_stick")
+surface_material_override/0 = SubResource("mat_broom_stick")
+
+[node name="BroomHead" type="MeshInstance3D" parent="JanitorBot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.0, 0)
+mesh = SubResource("mesh_broom_head")
+surface_material_override/0 = SubResource("mat_broom_head")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="JanitorBot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 1.44, -0.19)
+mesh = SubResource("mesh_janitor_eye")
+surface_material_override/0 = SubResource("mat_janitor_eye_green")
+
+[node name="EyeRight" type="MeshInstance3D" parent="JanitorBot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 1.44, -0.19)
+mesh = SubResource("mesh_janitor_eye")
+surface_material_override/0 = SubResource("mat_janitor_eye_green")
+
+[node name="Mouth" type="MeshInstance3D" parent="JanitorBot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.28, -0.19)
+mesh = SubResource("mesh_janitor_mouth")
+surface_material_override/0 = SubResource("mat_janitor_mouth")
+
+[node name="Visor" type="MeshInstance3D" parent="JanitorBot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.46, -0.19)
+mesh = SubResource("mesh_janitor_visor")
+surface_material_override/0 = SubResource("mat_janitor_visor")
+
+[node name="Apron" type="MeshInstance3D" parent="JanitorBot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.2)
+mesh = SubResource("mesh_janitor_apron")
+surface_material_override/0 = SubResource("mat_janitor_apron")
+
+[node name="ApronPocket" type="MeshInstance3D" parent="JanitorBot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.5, -0.22)
+mesh = SubResource("mesh_janitor_apron_pocket")
+surface_material_override/0 = SubResource("mat_janitor_apron_pocket")
+
+[node name="Badge" type="MeshInstance3D" parent="JanitorBot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.7, -0.2)
+mesh = SubResource("mesh_janitor_badge")
+surface_material_override/0 = SubResource("mat_janitor_badge")
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="HUD" parent="UILayer" instance=ExtResource("5_hud")]
+[node name="InventoryUI" parent="UILayer" instance=ExtResource("6_inv")]
+[node name="DialogueUI" parent="UILayer" instance=ExtResource("7_dial")]
+[node name="PauseMenu" parent="UILayer" instance=ExtResource("8_pause")]
+[node name="GameCompleteUI" parent="UILayer" instance=ExtResource("9_complete")]

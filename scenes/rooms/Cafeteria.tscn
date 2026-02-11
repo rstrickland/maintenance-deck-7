@@ -1,0 +1,656 @@
+[gd_scene load_steps=61 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scripts/interactables/door_transition.gd" id="2_door"]
+[ext_resource type="Script" path="res://scripts/interactables/pickup_item.gd" id="3_pickup"]
+[ext_resource type="Script" path="res://scripts/interactables/npc.gd" id="4_npc"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/InventoryUI.tscn" id="6_inv"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueUI.tscn" id="7_dial"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="8_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameCompleteUI.tscn" id="9_complete"]
+[ext_resource type="Environment" path="res://scenes/default_env.tres" id="10_env"]
+
+[sub_resource type="StandardMaterial3D" id="mat_floor"]
+albedo_color = Color(0.3, 0.5, 0.3, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_walls"]
+albedo_color = Color(0.7, 0.75, 0.7, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_ceiling"]
+albedo_color = Color(0.8, 0.82, 0.8, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_door_frame"]
+albedo_color = Color(0.5, 0.55, 0.5, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_table"]
+albedo_color = Color(0.6, 0.55, 0.45, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_chair"]
+albedo_color = Color(0.4, 0.35, 0.3, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_music_chip"]
+albedo_color = Color(0.1, 0.5, 0.15, 1.0)
+emission_enabled = true
+emission = Color(0.1, 0.4, 0.1, 1)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="StandardMaterial3D" id="mat_chip_ic"]
+albedo_color = Color(0.15, 0.15, 0.15, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_chip_pin"]
+albedo_color = Color(0.85, 0.7, 0.2, 1.0)
+emission_enabled = true
+emission = Color(0.6, 0.5, 0.1, 1)
+emission_energy_multiplier = 0.2
+
+[sub_resource type="StandardMaterial3D" id="mat_specials_board"]
+albedo_color = Color(0.15, 0.15, 0.15, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_board_face"]
+albedo_color = Color(0.9, 0.85, 0.7, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_board_trim"]
+albedo_color = Color(0.35, 0.3, 0.25, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_npc_keypad"]
+albedo_color = Color(0.5, 0.5, 0.6, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_keypad_screen"]
+albedo_color = Color(0.1, 0.8, 0.3, 1.0)
+emission_enabled = true
+emission = Color(0.1, 0.8, 0.3, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_keypad_grid"]
+albedo_color = Color(0.55, 0.55, 0.6, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_keypad_led"]
+albedo_color = Color(1.0, 0.1, 0.1, 1.0)
+emission_enabled = true
+emission = Color(1.0, 0.1, 0.1, 1)
+emission_energy_multiplier = 1.0
+
+[sub_resource type="BoxMesh" id="mesh_door_frame_side"]
+size = Vector3(0.15, 2.5, 0.4)
+
+[sub_resource type="BoxMesh" id="mesh_door_frame_lintel"]
+size = Vector3(1.45, 0.2, 0.4)
+
+[sub_resource type="BoxMesh" id="mesh_table"]
+size = Vector3(2.0, 0.1, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_table_leg"]
+size = Vector3(0.12, 0.7, 0.12)
+
+[sub_resource type="BoxMesh" id="mesh_chair_seat"]
+size = Vector3(0.4, 0.06, 0.4)
+
+[sub_resource type="BoxMesh" id="mesh_chair_back"]
+size = Vector3(0.4, 0.35, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_chair_leg"]
+size = Vector3(0.06, 0.25, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_music_chip"]
+size = Vector3(0.12, 0.02, 0.08)
+
+[sub_resource type="BoxMesh" id="mesh_chip_ic"]
+size = Vector3(0.05, 0.015, 0.04)
+
+[sub_resource type="BoxMesh" id="mesh_chip_pin"]
+size = Vector3(0.01, 0.01, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_specials_board"]
+size = Vector3(1.3, 0.9, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_board_face"]
+size = Vector3(1.1, 0.7, 0.01)
+
+[sub_resource type="BoxMesh" id="mesh_board_trim"]
+size = Vector3(1.3, 0.06, 0.08)
+
+[sub_resource type="BoxMesh" id="mesh_npc_body"]
+size = Vector3(0.5, 0.9, 0.35)
+
+[sub_resource type="BoxMesh" id="mesh_keypad_screen"]
+size = Vector3(0.35, 0.2, 0.02)
+
+[sub_resource type="BoxMesh" id="mesh_keypad_grid"]
+size = Vector3(0.3, 0.3, 0.02)
+
+[sub_resource type="BoxMesh" id="mesh_keypad_led"]
+size = Vector3(0.04, 0.04, 0.02)
+
+[sub_resource type="BoxShape3D" id="shape_door"]
+size = Vector3(1.5, 2.5, 0.4)
+
+[sub_resource type="BoxShape3D" id="shape_music_chip"]
+size = Vector3(0.25, 0.15, 0.2)
+
+[sub_resource type="BoxShape3D" id="shape_npc"]
+size = Vector3(0.6, 1.0, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="mat_keypad_key"]
+albedo_color = Color(0.7, 0.7, 0.7, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_keypad_key"]
+size = Vector3(0.06, 0.06, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="mat_chalk_text"]
+albedo_color = Color(0.85, 0.85, 0.8, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_text_line1"]
+size = Vector3(0.6, 0.03, 0.005)
+
+[sub_resource type="BoxMesh" id="mesh_text_line2"]
+size = Vector3(0.5, 0.03, 0.005)
+
+[sub_resource type="BoxMesh" id="mesh_text_line3"]
+size = Vector3(0.55, 0.03, 0.005)
+
+[sub_resource type="BoxMesh" id="mesh_price_tag"]
+size = Vector3(0.15, 0.06, 0.005)
+
+[sub_resource type="StandardMaterial3D" id="mat_price_tag"]
+albedo_color = Color(0.9, 0.85, 0.2, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_number_tag"]
+size = Vector3(0.12, 0.08, 0.005)
+
+[sub_resource type="StandardMaterial3D" id="mat_number_tag"]
+albedo_color = Color(0.9, 0.2, 0.1, 1.0)
+emission_enabled = true
+emission = Color(0.9, 0.2, 0.1, 1.0)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="BoxMesh" id="mesh_cushion"]
+size = Vector3(0.36, 0.03, 0.36)
+
+[sub_resource type="StandardMaterial3D" id="mat_cushion"]
+albedo_color = Color(0.85, 0.15, 0.1, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_handle"]
+size = Vector3(0.04, 0.2, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_handle_base"]
+size = Vector3(0.08, 0.08, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="mat_handle_metal"]
+albedo_color = Color(0.6, 0.6, 0.65, 1.0)
+
+[node name="Cafeteria" type="Node3D"]
+
+[node name="WorldEnv" type="WorldEnvironment" parent="."]
+environment = ExtResource("10_env")
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+size = Vector3(14, 0.2, 10)
+material = SubResource("mat_floor")
+
+[node name="WallNorth" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -5)
+size = Vector3(14, 4, 0.3)
+material = SubResource("mat_walls")
+
+[node name="WallSouth" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 5)
+size = Vector3(14, 4, 0.3)
+material = SubResource("mat_walls")
+
+[node name="WallEast" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2, 0)
+size = Vector3(0.3, 4, 10)
+material = SubResource("mat_walls")
+
+[node name="WallWest" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2, 0)
+size = Vector3(0.3, 4, 10)
+material = SubResource("mat_walls")
+
+[node name="Ceiling" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+size = Vector3(14, 0.2, 10)
+material = SubResource("mat_ceiling")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="MainLight" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+light_color = Color(1.0, 1.0, 0.95, 1)
+light_energy = 1.2
+omni_range = 12.0
+
+[node name="FillLight" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.0, -2)
+light_color = Color(0.95, 1.0, 0.9, 1)
+light_energy = 0.5
+omni_range = 7.0
+
+[node name="SpawnPoint" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="from_corridor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="DoorFrameCorridor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 4.7)
+
+[node name="Left" type="MeshInstance3D" parent="DoorFrameCorridor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0, 0)
+mesh = SubResource("mesh_door_frame_side")
+surface_material_override/0 = SubResource("mat_door_frame")
+
+[node name="Right" type="MeshInstance3D" parent="DoorFrameCorridor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0, 0)
+mesh = SubResource("mesh_door_frame_side")
+surface_material_override/0 = SubResource("mat_door_frame")
+
+[node name="Lintel" type="MeshInstance3D" parent="DoorFrameCorridor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("mesh_door_frame_lintel")
+surface_material_override/0 = SubResource("mat_door_frame")
+
+[node name="Handle" type="MeshInstance3D" parent="DoorFrameCorridor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.2, -0.22)
+mesh = SubResource("mesh_handle")
+surface_material_override/0 = SubResource("mat_handle_metal")
+
+[node name="HandleBase" type="MeshInstance3D" parent="DoorFrameCorridor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.2, -0.2)
+mesh = SubResource("mesh_handle_base")
+surface_material_override/0 = SubResource("mat_handle_metal")
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="DoorCorridor" type="StaticBody3D" parent="Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 4.7)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_door")
+room_id = "central_corridor"
+target_scene = "res://scenes/rooms/CentralCorridor.tscn"
+spawn_point = "default"
+prompt_text = "Return to Central Corridor"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/DoorCorridor"]
+shape = SubResource("shape_door")
+
+[node name="Tables" type="Node3D" parent="."]
+
+[node name="Table1Top" type="MeshInstance3D" parent="Tables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.75, -1)
+mesh = SubResource("mesh_table")
+surface_material_override/0 = SubResource("mat_table")
+
+[node name="Table1Leg1" type="MeshInstance3D" parent="Tables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0.35, -1.4)
+mesh = SubResource("mesh_table_leg")
+surface_material_override/0 = SubResource("mat_table")
+
+[node name="Table1Leg2" type="MeshInstance3D" parent="Tables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.35, -1.4)
+mesh = SubResource("mesh_table_leg")
+surface_material_override/0 = SubResource("mat_table")
+
+[node name="Table1Leg3" type="MeshInstance3D" parent="Tables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0.35, -0.6)
+mesh = SubResource("mesh_table_leg")
+surface_material_override/0 = SubResource("mat_table")
+
+[node name="Table1Leg4" type="MeshInstance3D" parent="Tables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.35, -0.6)
+mesh = SubResource("mesh_table_leg")
+surface_material_override/0 = SubResource("mat_table")
+
+[node name="Chair1" type="Node3D" parent="Tables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.25, -2)
+
+[node name="Seat" type="MeshInstance3D" parent="Tables/Chair1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh_chair_seat")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Back" type="MeshInstance3D" parent="Tables/Chair1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.17)
+mesh = SubResource("mesh_chair_back")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Leg1" type="MeshInstance3D" parent="Tables/Chair1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.15, -0.15)
+mesh = SubResource("mesh_chair_leg")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Leg2" type="MeshInstance3D" parent="Tables/Chair1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.15, -0.15)
+mesh = SubResource("mesh_chair_leg")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Leg3" type="MeshInstance3D" parent="Tables/Chair1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.15, 0.15)
+mesh = SubResource("mesh_chair_leg")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Leg4" type="MeshInstance3D" parent="Tables/Chair1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.15, 0.15)
+mesh = SubResource("mesh_chair_leg")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Cushion" type="MeshInstance3D" parent="Tables/Chair1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("mesh_cushion")
+surface_material_override/0 = SubResource("mat_cushion")
+
+[node name="Chair2" type="Node3D" parent="Tables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.25, -2)
+
+[node name="Seat" type="MeshInstance3D" parent="Tables/Chair2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh_chair_seat")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Back" type="MeshInstance3D" parent="Tables/Chair2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.17)
+mesh = SubResource("mesh_chair_back")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Leg1" type="MeshInstance3D" parent="Tables/Chair2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.15, -0.15)
+mesh = SubResource("mesh_chair_leg")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Leg2" type="MeshInstance3D" parent="Tables/Chair2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.15, -0.15)
+mesh = SubResource("mesh_chair_leg")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Leg3" type="MeshInstance3D" parent="Tables/Chair2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.15, 0.15)
+mesh = SubResource("mesh_chair_leg")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Leg4" type="MeshInstance3D" parent="Tables/Chair2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.15, 0.15)
+mesh = SubResource("mesh_chair_leg")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Cushion" type="MeshInstance3D" parent="Tables/Chair2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("mesh_cushion")
+surface_material_override/0 = SubResource("mat_cushion")
+
+[node name="Table2Top" type="MeshInstance3D" parent="Tables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.75, -1)
+mesh = SubResource("mesh_table")
+surface_material_override/0 = SubResource("mat_table")
+
+[node name="Table2Leg1" type="MeshInstance3D" parent="Tables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.35, -1.4)
+mesh = SubResource("mesh_table_leg")
+surface_material_override/0 = SubResource("mat_table")
+
+[node name="Table2Leg2" type="MeshInstance3D" parent="Tables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.35, -1.4)
+mesh = SubResource("mesh_table_leg")
+surface_material_override/0 = SubResource("mat_table")
+
+[node name="Table2Leg3" type="MeshInstance3D" parent="Tables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.35, -0.6)
+mesh = SubResource("mesh_table_leg")
+surface_material_override/0 = SubResource("mat_table")
+
+[node name="Table2Leg4" type="MeshInstance3D" parent="Tables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0.35, -0.6)
+mesh = SubResource("mesh_table_leg")
+surface_material_override/0 = SubResource("mat_table")
+
+[node name="Chair3" type="Node3D" parent="Tables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.25, 0.2)
+
+[node name="Seat" type="MeshInstance3D" parent="Tables/Chair3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh_chair_seat")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Back" type="MeshInstance3D" parent="Tables/Chair3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.17)
+mesh = SubResource("mesh_chair_back")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Leg1" type="MeshInstance3D" parent="Tables/Chair3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.15, -0.15)
+mesh = SubResource("mesh_chair_leg")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Leg2" type="MeshInstance3D" parent="Tables/Chair3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.15, -0.15)
+mesh = SubResource("mesh_chair_leg")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Leg3" type="MeshInstance3D" parent="Tables/Chair3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.15, 0.15)
+mesh = SubResource("mesh_chair_leg")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Leg4" type="MeshInstance3D" parent="Tables/Chair3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.15, 0.15)
+mesh = SubResource("mesh_chair_leg")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Cushion" type="MeshInstance3D" parent="Tables/Chair3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("mesh_cushion")
+surface_material_override/0 = SubResource("mat_cushion")
+
+[node name="Chair4" type="Node3D" parent="Tables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.25, 0.2)
+
+[node name="Seat" type="MeshInstance3D" parent="Tables/Chair4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("mesh_chair_seat")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Back" type="MeshInstance3D" parent="Tables/Chair4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.17)
+mesh = SubResource("mesh_chair_back")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Leg1" type="MeshInstance3D" parent="Tables/Chair4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.15, -0.15)
+mesh = SubResource("mesh_chair_leg")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Leg2" type="MeshInstance3D" parent="Tables/Chair4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.15, -0.15)
+mesh = SubResource("mesh_chair_leg")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Leg3" type="MeshInstance3D" parent="Tables/Chair4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.15, 0.15)
+mesh = SubResource("mesh_chair_leg")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Leg4" type="MeshInstance3D" parent="Tables/Chair4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.15, 0.15)
+mesh = SubResource("mesh_chair_leg")
+surface_material_override/0 = SubResource("mat_chair")
+
+[node name="Cushion" type="MeshInstance3D" parent="Tables/Chair4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("mesh_cushion")
+surface_material_override/0 = SubResource("mat_cushion")
+
+[node name="MusicChip" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.8, -1)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_pickup")
+item_id = "music_chip"
+prompt_text = "Pick up Jazz Music Chip"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MusicChip"]
+shape = SubResource("shape_music_chip")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MusicChip"]
+mesh = SubResource("mesh_music_chip")
+surface_material_override/0 = SubResource("mat_music_chip")
+
+[node name="Chip" type="MeshInstance3D" parent="MusicChip"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, 0)
+mesh = SubResource("mesh_chip_ic")
+surface_material_override/0 = SubResource("mat_chip_ic")
+
+[node name="Pin1" type="MeshInstance3D" parent="MusicChip"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, -0.015, 0)
+mesh = SubResource("mesh_chip_pin")
+surface_material_override/0 = SubResource("mat_chip_pin")
+
+[node name="Pin2" type="MeshInstance3D" parent="MusicChip"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, 0)
+mesh = SubResource("mesh_chip_pin")
+surface_material_override/0 = SubResource("mat_chip_pin")
+
+[node name="Pin3" type="MeshInstance3D" parent="MusicChip"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, -0.015, 0)
+mesh = SubResource("mesh_chip_pin")
+surface_material_override/0 = SubResource("mat_chip_pin")
+
+[node name="DailySpecials" type="Node3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.8, 2.0, -2)
+
+[node name="Frame" type="MeshInstance3D" parent="DailySpecials"]
+mesh = SubResource("mesh_specials_board")
+surface_material_override/0 = SubResource("mat_specials_board")
+
+[node name="BoardFace" type="MeshInstance3D" parent="DailySpecials"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.035)
+mesh = SubResource("mesh_board_face")
+surface_material_override/0 = SubResource("mat_board_face")
+
+[node name="TopTrim" type="MeshInstance3D" parent="DailySpecials"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("mesh_board_trim")
+surface_material_override/0 = SubResource("mat_board_trim")
+
+[node name="TextLine1" type="MeshInstance3D" parent="DailySpecials"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -0.04)
+mesh = SubResource("mesh_text_line1")
+surface_material_override/0 = SubResource("mat_chalk_text")
+
+[node name="TextLine2" type="MeshInstance3D" parent="DailySpecials"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.05, -0.04)
+mesh = SubResource("mesh_text_line2")
+surface_material_override/0 = SubResource("mat_chalk_text")
+
+[node name="TextLine3" type="MeshInstance3D" parent="DailySpecials"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, -0.05, -0.04)
+mesh = SubResource("mesh_text_line3")
+surface_material_override/0 = SubResource("mat_chalk_text")
+
+[node name="PriceTag" type="MeshInstance3D" parent="DailySpecials"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.2, -0.04)
+mesh = SubResource("mesh_price_tag")
+surface_material_override/0 = SubResource("mat_price_tag")
+
+[node name="NumberTag" type="MeshInstance3D" parent="DailySpecials"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.28, -0.04)
+mesh = SubResource("mesh_number_tag")
+surface_material_override/0 = SubResource("mat_number_tag")
+
+[node name="CafeteriaKeypad" type="StaticBody3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5, 0.5, -4)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_npc")
+npc_id = "cafeteria_keypad"
+prompt_text = "Use Keypad"
+npc_color = Color(0.5, 0.5, 0.6, 1)
+puzzle_id = "cafeteria_code"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CafeteriaKeypad"]
+shape = SubResource("shape_npc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CafeteriaKeypad"]
+mesh = SubResource("mesh_npc_body")
+surface_material_override/0 = SubResource("mat_npc_keypad")
+
+[node name="Screen" type="MeshInstance3D" parent="CafeteriaKeypad"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.19)
+mesh = SubResource("mesh_keypad_screen")
+surface_material_override/0 = SubResource("mat_keypad_screen")
+
+[node name="KeypadGrid" type="MeshInstance3D" parent="CafeteriaKeypad"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -0.19)
+mesh = SubResource("mesh_keypad_grid")
+surface_material_override/0 = SubResource("mat_keypad_grid")
+
+[node name="StatusLED" type="MeshInstance3D" parent="CafeteriaKeypad"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.35, -0.19)
+mesh = SubResource("mesh_keypad_led")
+surface_material_override/0 = SubResource("mat_keypad_led")
+
+[node name="Key1" type="MeshInstance3D" parent="CafeteriaKeypad"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.05, -0.21)
+mesh = SubResource("mesh_keypad_key")
+surface_material_override/0 = SubResource("mat_keypad_key")
+
+[node name="Key2" type="MeshInstance3D" parent="CafeteriaKeypad"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.21)
+mesh = SubResource("mesh_keypad_key")
+surface_material_override/0 = SubResource("mat_keypad_key")
+
+[node name="Key3" type="MeshInstance3D" parent="CafeteriaKeypad"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.05, -0.21)
+mesh = SubResource("mesh_keypad_key")
+surface_material_override/0 = SubResource("mat_keypad_key")
+
+[node name="Key4" type="MeshInstance3D" parent="CafeteriaKeypad"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.05, -0.21)
+mesh = SubResource("mesh_keypad_key")
+surface_material_override/0 = SubResource("mat_keypad_key")
+
+[node name="Key5" type="MeshInstance3D" parent="CafeteriaKeypad"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -0.21)
+mesh = SubResource("mesh_keypad_key")
+surface_material_override/0 = SubResource("mat_keypad_key")
+
+[node name="Key6" type="MeshInstance3D" parent="CafeteriaKeypad"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.05, -0.21)
+mesh = SubResource("mesh_keypad_key")
+surface_material_override/0 = SubResource("mat_keypad_key")
+
+[node name="Key7" type="MeshInstance3D" parent="CafeteriaKeypad"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.15, -0.21)
+mesh = SubResource("mesh_keypad_key")
+surface_material_override/0 = SubResource("mat_keypad_key")
+
+[node name="Key8" type="MeshInstance3D" parent="CafeteriaKeypad"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -0.21)
+mesh = SubResource("mesh_keypad_key")
+surface_material_override/0 = SubResource("mat_keypad_key")
+
+[node name="Key9" type="MeshInstance3D" parent="CafeteriaKeypad"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.15, -0.21)
+mesh = SubResource("mesh_keypad_key")
+surface_material_override/0 = SubResource("mat_keypad_key")
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="HUD" parent="UILayer" instance=ExtResource("5_hud")]
+[node name="InventoryUI" parent="UILayer" instance=ExtResource("6_inv")]
+[node name="DialogueUI" parent="UILayer" instance=ExtResource("7_dial")]
+[node name="PauseMenu" parent="UILayer" instance=ExtResource("8_pause")]
+[node name="GameCompleteUI" parent="UILayer" instance=ExtResource("9_complete")]

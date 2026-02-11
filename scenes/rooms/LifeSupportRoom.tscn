@@ -1,0 +1,873 @@
+[gd_scene load_steps=103 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scripts/interactables/door_transition.gd" id="2_door"]
+[ext_resource type="Script" path="res://scripts/interactables/npc.gd" id="3_npc"]
+[ext_resource type="Script" path="res://scripts/puzzles/pipe_reroute.gd" id="4_pipe"]
+[ext_resource type="Script" path="res://scripts/puzzles/fuse_box.gd" id="5_fuse"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/InventoryUI.tscn" id="7_inv"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueUI.tscn" id="8_dial"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="9_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameCompleteUI.tscn" id="10_complete"]
+[ext_resource type="Environment" path="res://scenes/default_env.tres" id="11_env"]
+
+[sub_resource type="StandardMaterial3D" id="mat_floor"]
+albedo_color = Color(0.5, 0.2, 0.2, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_walls"]
+albedo_color = Color(0.35, 0.15, 0.15, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_ceiling"]
+albedo_color = Color(0.3, 0.12, 0.12, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_door_frame"]
+albedo_color = Color(0.45, 0.25, 0.2, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_pipe"]
+albedo_color = Color(0.4, 0.45, 0.5, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_pipe_broken"]
+albedo_color = Color(0.6, 0.3, 0.2, 1.0)
+emission_enabled = true
+emission = Color(0.5, 0.2, 0.1, 1.0)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="StandardMaterial3D" id="mat_fuse_box"]
+albedo_color = Color(0.5, 0.5, 0.2, 1.0)
+emission_enabled = true
+emission = Color(0.6, 0.1, 0.1, 1.0)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="StandardMaterial3D" id="mat_machine"]
+albedo_color = Color(0.3, 0.3, 0.35, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_npc_coffee"]
+albedo_color = Color(0.5, 0.3, 0.15, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_coffee_body"]
+albedo_color = Color(0.45, 0.28, 0.12, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_coffee_lid"]
+albedo_color = Color(0.55, 0.35, 0.18, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_coffee_screen"]
+albedo_color = Color(1.0, 0.6, 0.2, 1.0)
+emission_enabled = true
+emission = Color(1.0, 0.6, 0.2, 1.0)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="StandardMaterial3D" id="mat_coffee_spout"]
+albedo_color = Color(0.2, 0.15, 0.1, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_coffee_cup_platform"]
+albedo_color = Color(0.3, 0.3, 0.35, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_coffee_btn_red"]
+albedo_color = Color(0.9, 0.15, 0.1, 1.0)
+emission_enabled = true
+emission = Color(0.9, 0.15, 0.1, 1.0)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="StandardMaterial3D" id="mat_coffee_btn_green"]
+albedo_color = Color(0.15, 0.8, 0.15, 1.0)
+emission_enabled = true
+emission = Color(0.15, 0.8, 0.15, 1.0)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="StandardMaterial3D" id="mat_coffee_btn_blue"]
+albedo_color = Color(0.15, 0.3, 0.9, 1.0)
+emission_enabled = true
+emission = Color(0.15, 0.3, 0.9, 1.0)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="StandardMaterial3D" id="mat_machine_vent"]
+albedo_color = Color(0.25, 0.25, 0.3, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_machine_ind_green"]
+albedo_color = Color(0.2, 0.9, 0.2, 1.0)
+emission_enabled = true
+emission = Color(0.2, 0.9, 0.2, 1.0)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="StandardMaterial3D" id="mat_machine_ind_red"]
+albedo_color = Color(0.9, 0.2, 0.2, 1.0)
+emission_enabled = true
+emission = Color(0.9, 0.2, 0.2, 1.0)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="StandardMaterial3D" id="mat_machine_ind_amber"]
+albedo_color = Color(1.0, 0.7, 0.2, 1.0)
+emission_enabled = true
+emission = Color(1.0, 0.7, 0.2, 1.0)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="StandardMaterial3D" id="mat_fuse_door"]
+albedo_color = Color(0.55, 0.55, 0.25, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_fuse_slot"]
+albedo_color = Color(0.2, 0.2, 0.2, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_fuse_warning"]
+albedo_color = Color(0.9, 0.8, 0.1, 1.0)
+emission_enabled = true
+emission = Color(0.9, 0.8, 0.1, 1.0)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="StandardMaterial3D" id="mat_gap_indicator"]
+albedo_color = Color(1.0, 0.4, 0.1, 1.0)
+emission_enabled = true
+emission = Color(1.0, 0.4, 0.1, 1.0)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="BoxMesh" id="mesh_door_post"]
+size = Vector3(0.15, 2.5, 0.4)
+
+[sub_resource type="BoxMesh" id="mesh_door_lintel"]
+size = Vector3(1.45, 0.2, 0.4)
+
+[sub_resource type="BoxMesh" id="mesh_pipe_h"]
+size = Vector3(3.0, 0.2, 0.2)
+
+[sub_resource type="BoxMesh" id="mesh_pipe_v"]
+size = Vector3(0.2, 2.5, 0.2)
+
+[sub_resource type="BoxMesh" id="mesh_pipe_joint"]
+size = Vector3(0.25, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_pipe_junction"]
+size = Vector3(0.55, 0.35, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_pipe_stub_h"]
+size = Vector3(0.2, 0.15, 0.15)
+
+[sub_resource type="BoxMesh" id="mesh_pipe_stub_v"]
+size = Vector3(0.15, 0.2, 0.15)
+
+[sub_resource type="BoxMesh" id="mesh_gap_indicator"]
+size = Vector3(0.1, 0.1, 0.03)
+
+[sub_resource type="BoxMesh" id="mesh_fuse_box"]
+size = Vector3(0.45, 0.65, 0.18)
+
+[sub_resource type="BoxMesh" id="mesh_fuse_door"]
+size = Vector3(0.4, 0.6, 0.03)
+
+[sub_resource type="BoxMesh" id="mesh_fuse_slot"]
+size = Vector3(0.08, 0.15, 0.04)
+
+[sub_resource type="BoxMesh" id="mesh_fuse_warning"]
+size = Vector3(0.3, 0.08, 0.01)
+
+[sub_resource type="BoxMesh" id="mesh_machine_large"]
+size = Vector3(2.0, 2.5, 1.5)
+
+[sub_resource type="BoxMesh" id="mesh_machine_small"]
+size = Vector3(1.0, 1.5, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_machine_vent_lg"]
+size = Vector3(1.5, 0.08, 0.3)
+
+[sub_resource type="BoxMesh" id="mesh_machine_ind"]
+size = Vector3(0.06, 0.06, 0.03)
+
+[sub_resource type="BoxMesh" id="mesh_machine_pipe_stub"]
+size = Vector3(0.15, 0.15, 0.4)
+
+[sub_resource type="BoxMesh" id="mesh_machine_vent_sm"]
+size = Vector3(0.7, 0.06, 0.2)
+
+[sub_resource type="BoxMesh" id="mesh_machine_ind_sm"]
+size = Vector3(0.05, 0.05, 0.02)
+
+[sub_resource type="BoxMesh" id="mesh_coffee_body"]
+size = Vector3(0.7, 1.3, 0.7)
+
+[sub_resource type="BoxMesh" id="mesh_coffee_lid"]
+size = Vector3(0.75, 0.1, 0.75)
+
+[sub_resource type="BoxMesh" id="mesh_coffee_screen"]
+size = Vector3(0.35, 0.2, 0.02)
+
+[sub_resource type="BoxMesh" id="mesh_coffee_spout"]
+size = Vector3(0.08, 0.15, 0.12)
+
+[sub_resource type="BoxMesh" id="mesh_coffee_cup_plat"]
+size = Vector3(0.25, 0.04, 0.2)
+
+[sub_resource type="BoxMesh" id="mesh_coffee_btn"]
+size = Vector3(0.06, 0.06, 0.03)
+
+[sub_resource type="BoxShape3D" id="shape_door"]
+size = Vector3(1.5, 2.5, 0.4)
+
+[sub_resource type="BoxShape3D" id="shape_pipe_junction"]
+size = Vector3(0.6, 0.4, 0.3)
+
+[sub_resource type="BoxShape3D" id="shape_fuse_box"]
+size = Vector3(0.5, 0.7, 0.2)
+
+[sub_resource type="BoxShape3D" id="shape_npc"]
+size = Vector3(0.8, 1.5, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="mat_cup_white"]
+albedo_color = Color(0.9, 0.9, 0.85, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_coffee_liquid"]
+albedo_color = Color(0.35, 0.2, 0.08, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_eye_red"]
+albedo_color = Color(1.0, 0.2, 0.1, 1.0)
+emission_enabled = true
+emission = Color(1.0, 0.2, 0.1, 1.0)
+emission_energy_multiplier = 1.0
+
+[sub_resource type="StandardMaterial3D" id="mat_dark_accent"]
+albedo_color = Color(0.05, 0.05, 0.05, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_brand_gold"]
+albedo_color = Color(0.8, 0.65, 0.2, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_steam_gray"]
+albedo_color = Color(0.85, 0.85, 0.9, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_wire_red"]
+albedo_color = Color(1.0, 0.15, 0.1, 1.0)
+emission_enabled = true
+emission = Color(0.8, 0.1, 0.05, 1.0)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="StandardMaterial3D" id="mat_wire_blue"]
+albedo_color = Color(0.1, 0.3, 1.0, 1.0)
+emission_enabled = true
+emission = Color(0.05, 0.2, 0.8, 1.0)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="StandardMaterial3D" id="mat_wire_yellow"]
+albedo_color = Color(1.0, 1.0, 0.1, 1.0)
+emission_enabled = true
+emission = Color(0.8, 0.8, 0.05, 1.0)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="StandardMaterial3D" id="mat_label_white"]
+albedo_color = Color(1.0, 1.0, 1.0, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_valve_red"]
+albedo_color = Color(0.8, 0.2, 0.15, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_valve_dark"]
+albedo_color = Color(0.2, 0.2, 0.2, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_gauge_emissive"]
+albedo_color = Color(0.9, 0.8, 0.2, 1.0)
+emission_enabled = true
+emission = Color(0.9, 0.8, 0.2, 1.0)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="StandardMaterial3D" id="mat_nameplate_metal"]
+albedo_color = Color(0.5, 0.5, 0.55, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_gauge_dark"]
+albedo_color = Color(0.15, 0.15, 0.15, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_gauge_needle_red"]
+albedo_color = Color(0.9, 0.15, 0.1, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="mat_handle_metal"]
+albedo_color = Color(0.85, 0.85, 0.9, 1.0)
+metallic = 0.5
+
+[sub_resource type="BoxMesh" id="mesh_cup"]
+size = Vector3(0.08, 0.1, 0.08)
+
+[sub_resource type="BoxMesh" id="mesh_cup_handle"]
+size = Vector3(0.03, 0.06, 0.02)
+
+[sub_resource type="BoxMesh" id="mesh_coffee_in_cup"]
+size = Vector3(0.06, 0.02, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_eye"]
+size = Vector3(0.06, 0.06, 0.02)
+
+[sub_resource type="BoxMesh" id="mesh_eyebrow"]
+size = Vector3(0.08, 0.02, 0.02)
+
+[sub_resource type="BoxMesh" id="mesh_mouth"]
+size = Vector3(0.15, 0.03, 0.02)
+
+[sub_resource type="BoxMesh" id="mesh_brand_logo"]
+size = Vector3(0.2, 0.06, 0.01)
+
+[sub_resource type="BoxMesh" id="mesh_steam_vent"]
+size = Vector3(0.1, 0.04, 0.04)
+
+[sub_resource type="BoxMesh" id="mesh_wire"]
+size = Vector3(0.01, 0.3, 0.01)
+
+[sub_resource type="BoxMesh" id="mesh_fuse_label"]
+size = Vector3(0.06, 0.02, 0.005)
+
+[sub_resource type="BoxMesh" id="mesh_valve_wheel"]
+size = Vector3(0.1, 0.1, 0.03)
+
+[sub_resource type="BoxMesh" id="mesh_valve_center"]
+size = Vector3(0.03, 0.03, 0.04)
+
+[sub_resource type="BoxMesh" id="mesh_pressure_gauge"]
+size = Vector3(0.06, 0.06, 0.02)
+
+[sub_resource type="BoxMesh" id="mesh_nameplate_lg"]
+size = Vector3(0.4, 0.1, 0.01)
+
+[sub_resource type="BoxMesh" id="mesh_gauge_lg"]
+size = Vector3(0.12, 0.12, 0.03)
+
+[sub_resource type="BoxMesh" id="mesh_gauge_needle"]
+size = Vector3(0.01, 0.05, 0.01)
+
+[sub_resource type="BoxMesh" id="mesh_nameplate_sm"]
+size = Vector3(0.25, 0.06, 0.01)
+
+[sub_resource type="BoxMesh" id="mesh_power_switch"]
+size = Vector3(0.04, 0.06, 0.03)
+
+[sub_resource type="BoxMesh" id="mesh_handle"]
+size = Vector3(0.04, 0.2, 0.06)
+
+[sub_resource type="BoxMesh" id="mesh_handle_base"]
+size = Vector3(0.08, 0.08, 0.04)
+
+[node name="LifeSupportRoom" type="Node3D"]
+
+[node name="WorldEnv" type="WorldEnvironment" parent="."]
+environment = ExtResource("11_env")
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+size = Vector3(12, 0.2, 12)
+material = SubResource("mat_floor")
+
+[node name="WallNorth" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -6)
+size = Vector3(12, 4, 0.3)
+material = SubResource("mat_walls")
+
+[node name="WallSouth" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 6)
+size = Vector3(12, 4, 0.3)
+material = SubResource("mat_walls")
+
+[node name="WallEast" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, 0)
+size = Vector3(0.3, 4, 12)
+material = SubResource("mat_walls")
+
+[node name="WallWest" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, 0)
+size = Vector3(0.3, 4, 12)
+material = SubResource("mat_walls")
+
+[node name="Ceiling" type="CSGBox3D" parent="Environment"]
+use_collision = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+size = Vector3(12, 0.2, 12)
+material = SubResource("mat_ceiling")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="RedLight1" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.5, -3)
+light_color = Color(1.0, 0.2, 0.1, 1.0)
+light_energy = 0.8
+omni_range = 8.0
+
+[node name="RedLight2" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.5, 3)
+light_color = Color(1.0, 0.2, 0.1, 1.0)
+light_energy = 0.8
+omni_range = 8.0
+
+[node name="RedLight3" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+light_color = Color(1.0, 0.15, 0.05, 1.0)
+light_energy = 1.0
+omni_range = 10.0
+
+[node name="DimWhite" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, 0)
+light_color = Color(0.7, 0.6, 0.6, 1.0)
+light_energy = 0.4
+omni_range = 10.0
+
+[node name="SpawnPoint" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="from_corridor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="DoorFrameCorridor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 5.7)
+
+[node name="Left" type="MeshInstance3D" parent="DoorFrameCorridor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0, 0)
+mesh = SubResource("mesh_door_post")
+surface_material_override/0 = SubResource("mat_door_frame")
+
+[node name="Right" type="MeshInstance3D" parent="DoorFrameCorridor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0, 0)
+mesh = SubResource("mesh_door_post")
+surface_material_override/0 = SubResource("mat_door_frame")
+
+[node name="Lintel" type="MeshInstance3D" parent="DoorFrameCorridor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("mesh_door_lintel")
+surface_material_override/0 = SubResource("mat_door_frame")
+
+[node name="Handle" type="MeshInstance3D" parent="DoorFrameCorridor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.2, -0.22)
+mesh = SubResource("mesh_handle")
+surface_material_override/0 = SubResource("mat_handle_metal")
+
+[node name="HandleBase" type="MeshInstance3D" parent="DoorFrameCorridor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.2, -0.2)
+mesh = SubResource("mesh_handle_base")
+surface_material_override/0 = SubResource("mat_handle_metal")
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="DoorCorridor" type="StaticBody3D" parent="Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 5.7)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_door")
+room_id = "central_corridor"
+target_scene = "res://scenes/rooms/CentralCorridor.tscn"
+spawn_point = "default"
+prompt_text = "Return to Central Corridor"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/DoorCorridor"]
+shape = SubResource("shape_door")
+
+[node name="Pipes" type="Node3D" parent="."]
+
+[node name="PipeH1" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.5, -5.7)
+mesh = SubResource("mesh_pipe_h")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeV1" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.25, -5.7)
+mesh = SubResource("mesh_pipe_v")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeH2" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.0, -5.7)
+mesh = SubResource("mesh_pipe_h")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeV2" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1.5, -5.7)
+mesh = SubResource("mesh_pipe_v")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeH3" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 5.7)
+mesh = SubResource("mesh_pipe_h")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeH4" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.0, 2)
+mesh = SubResource("mesh_pipe_h")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeH1JointL" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.5, -5.7)
+mesh = SubResource("mesh_pipe_joint")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeH1JointR" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 2.5, -5.7)
+mesh = SubResource("mesh_pipe_joint")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeV1JointT" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.5, -5.7)
+mesh = SubResource("mesh_pipe_joint")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeV1JointB" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.0, -5.7)
+mesh = SubResource("mesh_pipe_joint")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeH2JointL" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.0, -5.7)
+mesh = SubResource("mesh_pipe_joint")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeH2JointR" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 3.0, -5.7)
+mesh = SubResource("mesh_pipe_joint")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeV2JointT" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.75, -5.7)
+mesh = SubResource("mesh_pipe_joint")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeV2JointB" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.25, -5.7)
+mesh = SubResource("mesh_pipe_joint")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeH3JointL" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 3.5, 5.7)
+mesh = SubResource("mesh_pipe_joint")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeH3JointR" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 3.5, 5.7)
+mesh = SubResource("mesh_pipe_joint")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeH4JointL" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.0, 2)
+mesh = SubResource("mesh_pipe_joint")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeH4JointR" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.0, 2)
+mesh = SubResource("mesh_pipe_joint")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="Machinery" type="Node3D" parent="."]
+
+[node name="MachineLarge" type="Node3D" parent="Machinery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.25, -3)
+
+[node name="MainBody" type="MeshInstance3D" parent="Machinery/MachineLarge"]
+mesh = SubResource("mesh_machine_large")
+surface_material_override/0 = SubResource("mat_machine")
+
+[node name="VentTop" type="MeshInstance3D" parent="Machinery/MachineLarge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.8)
+mesh = SubResource("mesh_machine_vent_lg")
+surface_material_override/0 = SubResource("mat_machine_vent")
+
+[node name="VentMid" type="MeshInstance3D" parent="Machinery/MachineLarge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.8)
+mesh = SubResource("mesh_machine_vent_lg")
+surface_material_override/0 = SubResource("mat_machine_vent")
+
+[node name="VentBot" type="MeshInstance3D" parent="Machinery/MachineLarge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -0.8)
+mesh = SubResource("mesh_machine_vent_lg")
+surface_material_override/0 = SubResource("mat_machine_vent")
+
+[node name="IndicatorGreen" type="MeshInstance3D" parent="Machinery/MachineLarge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.0, -0.78)
+mesh = SubResource("mesh_machine_ind")
+surface_material_override/0 = SubResource("mat_machine_ind_green")
+
+[node name="IndicatorRed" type="MeshInstance3D" parent="Machinery/MachineLarge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.7, -0.78)
+mesh = SubResource("mesh_machine_ind")
+surface_material_override/0 = SubResource("mat_machine_ind_red")
+
+[node name="PipeStub" type="MeshInstance3D" parent="Machinery/MachineLarge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.5, -0.95)
+mesh = SubResource("mesh_machine_pipe_stub")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="NamePlate" type="MeshInstance3D" parent="Machinery/MachineLarge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.81)
+mesh = SubResource("mesh_nameplate_lg")
+surface_material_override/0 = SubResource("mat_nameplate_metal")
+
+[node name="GaugeFace" type="MeshInstance3D" parent="Machinery/MachineLarge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.0, -0.81)
+mesh = SubResource("mesh_gauge_lg")
+surface_material_override/0 = SubResource("mat_gauge_dark")
+
+[node name="GaugeNeedle" type="MeshInstance3D" parent="Machinery/MachineLarge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.02, -0.83)
+mesh = SubResource("mesh_gauge_needle")
+surface_material_override/0 = SubResource("mat_gauge_needle_red")
+
+[node name="PowerSwitch" type="MeshInstance3D" parent="Machinery/MachineLarge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.3, -0.81)
+mesh = SubResource("mesh_power_switch")
+surface_material_override/0 = SubResource("mat_valve_red")
+
+[node name="MachineSmall1" type="Node3D" parent="Machinery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.75, -3)
+
+[node name="MainBody" type="MeshInstance3D" parent="Machinery/MachineSmall1"]
+mesh = SubResource("mesh_machine_small")
+surface_material_override/0 = SubResource("mat_machine")
+
+[node name="Vent" type="MeshInstance3D" parent="Machinery/MachineSmall1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.52)
+mesh = SubResource("mesh_machine_vent_sm")
+surface_material_override/0 = SubResource("mat_machine_vent")
+
+[node name="Indicator" type="MeshInstance3D" parent="Machinery/MachineSmall1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.6, -0.52)
+mesh = SubResource("mesh_machine_ind_sm")
+surface_material_override/0 = SubResource("mat_machine_ind_amber")
+
+[node name="MachineSmall2" type="Node3D" parent="Machinery"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.75, 2)
+
+[node name="MainBody" type="MeshInstance3D" parent="Machinery/MachineSmall2"]
+mesh = SubResource("mesh_machine_small")
+surface_material_override/0 = SubResource("mat_machine")
+
+[node name="Vent" type="MeshInstance3D" parent="Machinery/MachineSmall2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.52)
+mesh = SubResource("mesh_machine_vent_sm")
+surface_material_override/0 = SubResource("mat_machine_vent")
+
+[node name="Indicator" type="MeshInstance3D" parent="Machinery/MachineSmall2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.6, -0.52)
+mesh = SubResource("mesh_machine_ind_sm")
+surface_material_override/0 = SubResource("mat_machine_ind_amber")
+
+[node name="CoffeeMachine" type="StaticBody3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3, 0, 3)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_npc")
+npc_id = "coffee_machine"
+prompt_text = "Talk to Coffee Machine"
+npc_color = Color(0.5, 0.3, 0.15, 1.0)
+puzzle_id = "coffee_overlord"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("shape_npc")
+
+[node name="Body" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("mesh_coffee_body")
+surface_material_override/0 = SubResource("mat_coffee_body")
+
+[node name="Top" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+mesh = SubResource("mesh_coffee_lid")
+surface_material_override/0 = SubResource("mat_coffee_lid")
+
+[node name="Screen" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -0.37)
+mesh = SubResource("mesh_coffee_screen")
+surface_material_override/0 = SubResource("mat_coffee_screen")
+
+[node name="Spout" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.42)
+mesh = SubResource("mesh_coffee_spout")
+surface_material_override/0 = SubResource("mat_coffee_spout")
+
+[node name="CupPlatform" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -0.42)
+mesh = SubResource("mesh_coffee_cup_plat")
+surface_material_override/0 = SubResource("mat_coffee_cup_platform")
+
+[node name="Button1" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.8, -0.37)
+mesh = SubResource("mesh_coffee_btn")
+surface_material_override/0 = SubResource("mat_coffee_btn_red")
+
+[node name="Button2" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.37)
+mesh = SubResource("mesh_coffee_btn")
+surface_material_override/0 = SubResource("mat_coffee_btn_green")
+
+[node name="Button3" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.8, -0.37)
+mesh = SubResource("mesh_coffee_btn")
+surface_material_override/0 = SubResource("mat_coffee_btn_blue")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 1.1, -0.39)
+mesh = SubResource("mesh_eye")
+surface_material_override/0 = SubResource("mat_eye_red")
+
+[node name="EyeRight" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 1.1, -0.39)
+mesh = SubResource("mesh_eye")
+surface_material_override/0 = SubResource("mat_eye_red")
+
+[node name="EyebrowLeft" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 1.18, -0.39)
+mesh = SubResource("mesh_eyebrow")
+surface_material_override/0 = SubResource("mat_dark_accent")
+
+[node name="EyebrowRight" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 1.18, -0.39)
+mesh = SubResource("mesh_eyebrow")
+surface_material_override/0 = SubResource("mat_dark_accent")
+
+[node name="Mouth" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.39)
+mesh = SubResource("mesh_mouth")
+surface_material_override/0 = SubResource("mat_dark_accent")
+
+[node name="BrandLogo" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.39)
+mesh = SubResource("mesh_brand_logo")
+surface_material_override/0 = SubResource("mat_brand_gold")
+
+[node name="SteamVent1" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.5, 0)
+mesh = SubResource("mesh_steam_vent")
+surface_material_override/0 = SubResource("mat_steam_gray")
+
+[node name="SteamVent2" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.5, 0)
+mesh = SubResource("mesh_steam_vent")
+surface_material_override/0 = SubResource("mat_steam_gray")
+
+[node name="Cup" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.42)
+mesh = SubResource("mesh_cup")
+surface_material_override/0 = SubResource("mat_cup_white")
+
+[node name="CupHandle" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.25, -0.42)
+mesh = SubResource("mesh_cup_handle")
+surface_material_override/0 = SubResource("mat_cup_white")
+
+[node name="CoffeeInCup" type="MeshInstance3D" parent="CoffeeMachine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, -0.42)
+mesh = SubResource("mesh_coffee_in_cup")
+surface_material_override/0 = SubResource("mat_coffee_liquid")
+
+[node name="PipeReroute" type="StaticBody3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.5, 2.0, -5.7)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_pipe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PipeReroute"]
+shape = SubResource("shape_pipe_junction")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PipeReroute"]
+mesh = SubResource("mesh_pipe_junction")
+surface_material_override/0 = SubResource("mat_pipe_broken")
+
+[node name="PipeStubLeft" type="MeshInstance3D" parent="PipeReroute"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0, 0)
+mesh = SubResource("mesh_pipe_stub_h")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeStubRight" type="MeshInstance3D" parent="PipeReroute"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0, 0)
+mesh = SubResource("mesh_pipe_stub_h")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="PipeStubUp" type="MeshInstance3D" parent="PipeReroute"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+mesh = SubResource("mesh_pipe_stub_v")
+surface_material_override/0 = SubResource("mat_pipe")
+
+[node name="GapIndicator" type="MeshInstance3D" parent="PipeReroute"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.14)
+mesh = SubResource("mesh_gap_indicator")
+surface_material_override/0 = SubResource("mat_gap_indicator")
+
+[node name="ValveWheel" type="MeshInstance3D" parent="PipeReroute"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.15, -0.14)
+mesh = SubResource("mesh_valve_wheel")
+surface_material_override/0 = SubResource("mat_valve_red")
+
+[node name="ValveCenter" type="MeshInstance3D" parent="PipeReroute"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.15, -0.16)
+mesh = SubResource("mesh_valve_center")
+surface_material_override/0 = SubResource("mat_valve_dark")
+
+[node name="PressureGauge" type="MeshInstance3D" parent="PipeReroute"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.15, -0.14)
+mesh = SubResource("mesh_pressure_gauge")
+surface_material_override/0 = SubResource("mat_gauge_emissive")
+
+[node name="FuseBox" type="StaticBody3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.7, 1.5, 0)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_fuse")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FuseBox"]
+shape = SubResource("shape_fuse_box")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FuseBox"]
+mesh = SubResource("mesh_fuse_box")
+surface_material_override/0 = SubResource("mat_fuse_box")
+
+[node name="Door" type="MeshInstance3D" parent="FuseBox"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 0.24, 0, -0.05)
+mesh = SubResource("mesh_fuse_door")
+surface_material_override/0 = SubResource("mat_fuse_door")
+
+[node name="FuseSlot1" type="MeshInstance3D" parent="FuseBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.12, -0.1)
+mesh = SubResource("mesh_fuse_slot")
+surface_material_override/0 = SubResource("mat_fuse_slot")
+
+[node name="FuseSlot2" type="MeshInstance3D" parent="FuseBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.12, -0.1)
+mesh = SubResource("mesh_fuse_slot")
+surface_material_override/0 = SubResource("mat_fuse_slot")
+
+[node name="FuseSlot3" type="MeshInstance3D" parent="FuseBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.12, -0.1)
+mesh = SubResource("mesh_fuse_slot")
+surface_material_override/0 = SubResource("mat_fuse_slot")
+
+[node name="WarningLabel" type="MeshInstance3D" parent="FuseBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, -0.1)
+mesh = SubResource("mesh_fuse_warning")
+surface_material_override/0 = SubResource("mat_fuse_warning")
+
+[node name="Wire1" type="MeshInstance3D" parent="FuseBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0, -0.08)
+mesh = SubResource("mesh_wire")
+surface_material_override/0 = SubResource("mat_wire_red")
+
+[node name="Wire2" type="MeshInstance3D" parent="FuseBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.08)
+mesh = SubResource("mesh_wire")
+surface_material_override/0 = SubResource("mat_wire_blue")
+
+[node name="Wire3" type="MeshInstance3D" parent="FuseBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0, -0.08)
+mesh = SubResource("mesh_wire")
+surface_material_override/0 = SubResource("mat_wire_yellow")
+
+[node name="Label1" type="MeshInstance3D" parent="FuseBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.22, -0.11)
+mesh = SubResource("mesh_fuse_label")
+surface_material_override/0 = SubResource("mat_label_white")
+
+[node name="Label2" type="MeshInstance3D" parent="FuseBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.22, -0.11)
+mesh = SubResource("mesh_fuse_label")
+surface_material_override/0 = SubResource("mat_label_white")
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="HUD" parent="UILayer" instance=ExtResource("6_hud")]
+[node name="InventoryUI" parent="UILayer" instance=ExtResource("7_inv")]
+[node name="DialogueUI" parent="UILayer" instance=ExtResource("8_dial")]
+[node name="PauseMenu" parent="UILayer" instance=ExtResource("9_pause")]
+[node name="GameCompleteUI" parent="UILayer" instance=ExtResource("10_complete")]
